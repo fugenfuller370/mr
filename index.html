@@ -1,18 +1,25 @@
-<!doctype html>
+ <!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>AR Viewer — Моя 3D Модель</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!-- Подключаем Google Model Viewer -->
+  <title>AR Viewer — 3D модель</title>
+
+  <!-- SEO / превью для соцсетей -->
+  <meta property="og:title" content="3D AR модель" />
+  <meta property="og:description" content="Просмотр 3D модели в AR прямо в браузере" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="poster.webp" />
+
+  <!-- Google Model Viewer -->
   <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 
   <style>
     html, body {
       height: 100%;
       margin: 0;
-      background: transparent;
+      background: #f5f5f5;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -21,16 +28,16 @@
     }
 
     h2 {
-      margin-top: 10px;
-      font-size: 1.5em;
-      text-align: center;
+      margin: 10px 0 5px;
+      font-size: 1.4em;
       color: #333;
+      text-align: center;
     }
 
     model-viewer {
       width: 100%;
       max-width: 900px;
-      height: 80vh;
+      height: 75vh;
       background: transparent;
     }
 
@@ -52,9 +59,23 @@
 
     .hint {
       font-size: 13px;
-      color: #666;
+      color: #555;
       margin-top: 6px;
       text-align: center;
+      max-width: 90%;
+    }
+
+    /* AR подсказка */
+    .ar-prompt {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -62,24 +83,48 @@
 
   <h2>AR-просмотр 3D модели</h2>
 
-  <!-- 🔹 Важно: здесь замени "model.glb" на имя своего файла -->
   <model-viewer
     src="mr.glb"
+    poster="poster.webp"
     alt="3D модель"
+
     ar
     ar-modes="scene-viewer quick-look"
+    ar-scale="fixed"
+
     camera-controls
+    disable-pan
+
+    camera-orbit="0deg 75deg auto"
+    min-camera-orbit="auto 60deg auto"
+    max-camera-orbit="auto 90deg auto"
+
     exposure="1"
     shadow-intensity="1"
     shadow-softness="0.9"
+
     environment-image="neutral"
     background-color="transparent"
+
     interaction-prompt="auto"
-    style="--poster-color: transparent;">
+    interaction-prompt-threshold="2000"
+    loading="eager"
+    reveal="auto"
+  >
+
+    <!-- AR подсказка -->
+    <div slot="ar-prompt" class="ar-prompt">
+      📱 Наведи камеру на ровную поверхность
+    </div>
+
   </model-viewer>
 
-  <a class="btn" href="model.glb" download>Скачать модель</a>
-  <p class="hint">📱 Открой в Chrome на Android и нажми «Посмотреть в AR»</p>
+  <a class="btn" href="mr.glb" download>Скачать модель (.glb)</a>
+
+  <p class="hint">
+    📱 Android: нажмите «Посмотреть в AR»<br>
+    🍎 iPhone: нажмите на иконку AR внизу модели
+  </p>
 
 </body>
 </html>
